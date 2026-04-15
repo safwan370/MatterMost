@@ -27,6 +27,10 @@ jest.mock('mattermost-redux/actions/general', () => ({
 describe('components/admin_console/license_settings/modals/upload_license_modal', () => {
     (i18Selectors.getCurrentLocale as jest.Mock).mockReturnValue(General.DEFAULT_LOCALE);
 
+    afterEach(() => {
+        jest.restoreAllMocks();
+    });
+
     // required state to mount using the provider
     const license = {
         IsLicensed: 'true',
@@ -45,6 +49,9 @@ describe('components/admin_console/license_settings/modals/upload_license_modal'
                 license: {
                     IsLicensed: 'false',
                 },
+            },
+            users: {
+                currentUserId: '',
             },
         },
         views: {
