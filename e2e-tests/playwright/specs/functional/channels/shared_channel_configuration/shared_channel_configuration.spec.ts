@@ -40,10 +40,14 @@ type ClientWithRemotes = {
  * workspaces" and does not fail when other tests have created remotes.
  */
 async function deleteAllRemoteClusters(adminClient: {
-    getRemoteClusters: (options?: {onlyConfirmed?: boolean}) => Promise<Array<{remote_id: string}>>;
+    getRemoteClusters: (options: {
+        excludePlugins: boolean;
+        notInChannel?: string;
+        onlyConfirmed?: boolean;
+    }) => Promise<Array<{remote_id: string}>>;
     deleteRemoteCluster: (remoteId: string) => Promise<unknown>;
 }): Promise<void> {
-    const remotes = await adminClient.getRemoteClusters({});
+    const remotes = await adminClient.getRemoteClusters({excludePlugins: false});
     for (const r of remotes) {
         await adminClient.deleteRemoteCluster(r.remote_id);
     }
